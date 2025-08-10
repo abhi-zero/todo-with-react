@@ -1,0 +1,194 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+:root {
+  /* colors  */
+  --Blue-500: hsl(220, 98%, 61%);
+
+  --Gray-50: hsl(0, 0%, 98%);
+  --Purple-300: hsl(234, 39%, 85%);
+  --Gray-300: hsl(233, 11%, 84%);
+  --Gray-600: hsl(236, 9%, 61%);
+  --Navy-850: hsl(235, 19%, 35%);
+  --Navy-950: hsl(235, 21%, 11%);
+  --Nav-900: hsl(235, 24%, 19%);
+  --Purpl-300: hsl(234, 39%, 85%);
+  --Purpl-100-hover: hsl(236, 33%, 92%);
+  --Purpl-600: hsl(235, 16%, 43%);
+  --Purpl-700: hsl(233, 14%, 35%);
+  --Purpl-800: hsl(237, 14%, 26%);
+  --Gray-600: hsl(236, 9%, 61%);
+
+  --Body-bg : var(--Navy-950);
+
+  --Check-Background: linear-gradient(
+    to bottom right,
+    hsl(192, 100%, 67%),
+    hsl(280, 87%, 65%)
+  );
+
+  --Input-bg : var(--Nav-900);
+  --Input-color : var(--Gray-50);
+  --Inputbutton-border-color:var(--Gray-50);
+  --Inputbutton-color:var(--Gray-50);
+  --Inputbutton-bg:var(--Nav-900);
+  --Inputbutton-bg-hover:var(--Purpl-100-hover);
+  --Inputbutton-color-hover:var(--Nav-900);
+
+  --Label-Color: var(--Purpl-300);
+  --Label-checked-color : var(--Purpl-600);
+  --Checkbox-border: var(--Gray-600);
+  --Checkbox-bg-color: var(--Nav-900);
+
+  --List-border: var(--Gray-600);
+  --List-bg:var(--Nav-900);
+
+  --Footer-text-color: var(--Purpl-600);
+  --Footer-text-hover-color : var(--Purpl-100-hover);
+  --Footer-bg-color:var(--Nav-900);
+  --Footer-active-link-color : var(--Blue-500);
+
+  --Scroll-bg: var(--Navy-850);
+   --Scroll-thumb: var(--Gray-600);
+  /* Font family */
+
+  --ff: "Josefin Sans";
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  interpolate-size: allow-keywords;
+}
+
+body {
+  font-family: var(--ff);
+  background-color: var(--Body-bg);
+  display: flex;
+  justify-content:center;
+
+  align-self: center;
+  background-image: url(./assets/images/bg-desktop-dark.jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: all .5s ease-in-out;
+}
+
+body.lightmode{
+    background-image: url(./assets/images/bg-desktop-light.jpg);
+}
+
+.lightmode{
+  --Body-bg : var(--Gray-300);
+
+  --Check-Background: linear-gradient(
+    to bottom right,
+    hsl(192, 100%, 67%),
+    hsl(280, 87%, 65%)
+  );
+  --Input-bg : var(--Gray-50);
+  --Input-color : var(--Purpl-700);
+  --Inputbutton-border-color:var(--Nav-900);
+  --Inputbutton-color:var(--Nav-900);
+  --Inputbutton-bg:var(--Gray-50);
+  --Inputbutton-bg-hover:var(--Nav-900);
+  --Inputbutton-color-hover:var(--Gray-300);
+
+  --Label-Color: var(--Purpl-800);
+  --Label-checked-color : var(--Purpl-600);
+  --Checkbox-border: var(--Gray-600);
+  --Checkbox-bg-color: var(--Gray-50);
+
+  --List-border: var(--Gray-600);
+   --List-bg:var(--Gray-50);
+
+  --Footer-text-color: var(--Purpl-600);
+  --Footer-text-hover-color : var(--Purpl-800);
+  --Footer-bg-color:var(--Gray-50);
+  --Footer-active-link-color : var(--Blue-500);
+
+  --Scroll-bg: var(--Gray-600);
+  --Scroll-thumb: var(--Navy-850);
+}
+
+ul {
+  max-width: 720px;
+  max-height: 300px;
+  border-radius: 4px 4px 0 0;
+  overflow-y: scroll ;
+  scrollbar-width: 10px;
+  scrollbar-color: var(--Scroll-bg);
+  transition: all .3s ease-in-out;
+}
+
+ul::-webkit-scrollbar{
+  width: 10px;
+  background-color: var(--Scroll-bg);
+  transition: background-color.3s ease-in-out;
+}
+
+ul::-webkit-scrollbar-thumb{
+  background-color: var(--Scroll-thumb);
+  /* transition: background-color.3s ease-in-out; */
+}
+
+button{
+  cursor: pointer;
+}
+
+
+
+.main{
+  max-width: 768px;
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  gap: 20px;
+  margin-top: 100px;
+}
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.header button{
+ padding-inline:7px ;
+  background-color: transparent;
+  border: none;
+  transition: all .3s ease-in-out;
+}
+
+.header button:hover{
+  transform: rotateZ(60deg);
+}
+
+.title{
+  color: white;
+  text-align: left;
+  letter-spacing: 10px;
+}
+.theme-toggle svg:last-child{
+  display: none;
+}
+
+.lightmode .theme-toggle svg:first-child{
+  display: none;
+}
+.lightmode .theme-toggle svg:last-child{
+  display: block;
+}
+
+@media (max-width: 768px) {
+  body {
+  background-image: url(./assets/images/bg-mobile-dark.jpg);
+}
+
+body.darkmode{
+    background-image: url(./assets/images/bg-mobile-light.jpg);
+}
+}

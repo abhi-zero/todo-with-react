@@ -1,0 +1,30 @@
+
+
+
+.list{
+    position: relative;
+    list-style-type:none ;
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--List-bg);
+    padding:  20px;
+    z-index: 10;
+    border-bottom: 1px solid var(--List-border);
+}
+
+.list button{
+    padding:  4px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer; 
+}
+
+.list button svg{
+opacity: 0;
+transition: all .3s ease-in-out;
+}
+
+.list:hover button svg{
+    opacity: 1;
+}
+
